@@ -4,404 +4,373 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>匹克球計分規則</title>
-<meta name="claude:search" content="給第一次打匹克球的新手看的計分規則說明頁。上方是一座可以操作的藍色球場俯視圖，按下哪一隊贏了這一球（雙打），就會看到分數、喊分、發球員和站位怎麼變化。下方用流程圖、站位圖和一局示範說明發球得分制、先拿到 11 分獲勝、雙打三個數字的喊分方式。">
-<meta name="description" content="第一次打匹克球？用一座可以操作的球場，看懂發球得分制、喊分方式與發球站位。">
+<meta name="claude:search" content="給第一次打匹克球的新手看的雙打計分說明頁。每個觀念都是一張直向球場卡片，按下卡片裡的按鈕就能看到球員換位、分數與喊分怎麼變；開頭可以點喊分的三個數字，球場會標出代表的隊伍（發球方或接球方）或發球員。包含開局 0–0–2 特別規則，最後有一個從三個選項中選出正確喊分的小測驗。">
+<meta name="description" content="第一次打匹克球？按一按就懂：發球方、接球方、喊分的三個數字和開局 0–0–2。">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="匹克球雙打計分：按一按就懂">
+<meta property="og:description" content="第一次打匹克球？按一按就懂：發球方、接球方、喊分的三個數字和開局 0–0–2。">
+<meta property="og:url" content="https://q521q522.github.io/pickleball-scoring/">
+<meta property="og:image" content="https://q521q522.github.io/pickleball-scoring/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0e3762">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23e2f13c' stroke='%230e3762' stroke-width='2'/%3E%3Cg fill='%230e3762'%3E%3Ccircle cx='11' cy='10' r='2'/%3E%3Ccircle cx='20' cy='9' r='2'/%3E%3Ccircle cx='9' cy='18' r='2'/%3E%3Ccircle cx='16' cy='16' r='2'/%3E%3Ccircle cx='23' cy='17' r='2'/%3E%3Ccircle cx='13' cy='24' r='2'/%3E%3Ccircle cx='21' cy='24' r='2'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
-  --bg:light-dark(#ffffff,#0b1724);
-  --ink:light-dark(#13202d,#e9eff6);
-  --mute:light-dark(#4a5a6b,#a8b7c7);
-  --line:light-dark(#d5dee8,#23384f);
-  --card:light-dark(#e8f1fb,#12263d);
-  --deep:#0e3762;--surr:#164a80;--court:#2d6db4;--kit:#3b82cc;
-  --ball:#e2f13c;--red:#ef4a36;--redk:light-dark(#c8321f,#ff7a68);
-  --hl:light-dark(#2d6db4,#7fb6f0)}
+  --bg:light-dark(#ffffff,#0b1724);--ink:light-dark(#13202d,#e9eff6);--mute:light-dark(#4a5a6b,#a8b7c7);
+  --line:light-dark(#d5dee8,#23384f);--card:light-dark(#e8f1fb,#12263d);
+  --deep:#0e3762;--ball:#e2f13c;--red:#ef4a36}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:24px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip}
-.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:1240px;margin:0 auto}
-h1,h2,h3{line-height:1.15;margin:0 0 .5em;font-weight:900}
-h1{font-size:clamp(32px,5vw,52px);letter-spacing:.01em}
-h2{font-size:clamp(26px,3.4vw,36px)}
-h3{font-size:20px}
-p{margin:0 0 1em;max-width:42em}
-.num{font-family:"Barlow Condensed","Noto Sans TC",sans-serif;font-weight:700}
-button{font:inherit;cursor:pointer;border-radius:12px;min-height:44px;padding:8px 18px;border:2px solid transparent}
-button:focus-visible,a:focus-visible{outline:3px solid var(--ball);outline-offset:2px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,5vw,60px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+h1{font-size:clamp(32px,6vw,50px);line-height:1.1;margin:0 0 .4em;font-weight:900}
+h2{font-size:clamp(25px,4.6vw,34px);line-height:1.2;margin:0 0 .4em;font-weight:900}
+h3{font-size:clamp(21px,4vw,24px);line-height:1.3;margin:0 0 .2em;font-weight:900}
+p{margin:0 0 .8em;max-width:36em}
+.dk{background:var(--deep);color:#fff}
+.dk p{color:#d4e3f3}
+.sub{color:var(--mute)}
+button{font:inherit;color:inherit;cursor:pointer;border-radius:12px;min-height:48px;padding:8px 16px;border:2px solid transparent;background:none}
+button:focus-visible{outline:3px solid var(--ball);outline-offset:2px}
 button:disabled{opacity:.4;cursor:not-allowed}
 
-/* 首屏 */
-#play{background:var(--deep);color:#fff}
-#play p{color:#d4e3f3}
-.lead{font-size:18px;max-width:36em}
-.stage{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start;margin-top:28px}
-@media(max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}}
-#court{width:100%;height:auto;display:block;border-radius:14px}
-#court .q{font-size:1.05px;fill:#fff;opacity:.7;font-weight:700}
-#court .nm{font-size:1.15px;fill:#fff;font-weight:700;text-anchor:middle;paint-order:stroke;stroke:#0e3762;stroke-width:.35px}
-#court .zone{fill:var(--ball);opacity:0;transition:opacity .3s}
-#court .zone.on{opacity:.28}
-#court .zone.tg{opacity:.14}
-#court .pl{transition:transform .55s cubic-bezier(.3,.7,.3,1),opacity .3s}
-@media(max-width:600px){#court .q{font-size:1.6px}#court .nm{font-size:1.7px}}
-.panel{display:grid;gap:18px}
-.call{background:#0a2a4d;border-radius:16px;padding:16px 18px}
-.call small{display:block;color:#a9c3de;font-size:14px}
-.digits{display:flex;gap:6px;align-items:flex-start;margin-top:4px}
-.digits div{text-align:center}
-.digits b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:clamp(54px,7vw,76px);line-height:1;color:var(--ball)}
-.digits span{display:block;font-size:13px;color:#cfe0f1;line-height:1.3;margin-top:6px}
-.digits i{font-style:normal;font-family:"Barlow Condensed",sans-serif;font-size:clamp(40px,5vw,56px);line-height:1.2;color:#6f93b8}
-#who{font-weight:700;font-size:17px;margin:12px 0 0}
-.ask{font-weight:700;margin:0 0 8px}
-.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.btns button{font-weight:700;font-size:17px;padding:12px}
-#wR{background:var(--red);color:#fff}
-#wW{background:#fff;color:var(--deep)}
-#msg{background:#ffffff14;border-left:4px solid var(--ball);border-radius:6px;padding:12px 14px;font-size:16px;line-height:1.65;min-height:5.2em;color:#fff}
-#msg.win{background:var(--ball);color:#13202d;border-color:#13202d;font-weight:700}
-.tools{display:flex;gap:10px;flex-wrap:wrap}
-.tools button{background:none;color:#fff;border-color:#ffffff55}
-.note{font-size:14px;color:#a9c3de;margin:0}
+/* 卡片：球場和按鈕放在一起 */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:clamp(24px,3vw,36px);margin-top:20px;align-items:start}
+.item h3{display:flex;gap:10px;align-items:center}
+.k{display:inline-flex;flex:none;width:36px;height:36px;border-radius:50%;background:var(--ball);color:#13202d;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:24px;align-items:center;justify-content:center}
+.item>p{color:var(--mute);margin:0 0 10px}
+.card{background:var(--deep);color:#fff;border-radius:20px;padding:10px 12px 14px;width:100%;max-width:360px;margin:0 auto;display:grid;gap:10px}
+.dk .card{background:#0a2a4d}
+.sb{display:flex;justify-content:space-between;align-items:center;padding:2px 2px 0;gap:6px;min-height:40px}
+.sb .t{display:flex;align-items:center;gap:6px;font-weight:700;font-size:15px;border-radius:10px;padding:2px 6px;border:2px solid transparent}
+.sb .t.hi{border-color:var(--ball);background:#e2f13c26}
+.sb .s{font-family:"Barlow Condensed",sans-serif;font-size:30px;line-height:1}
+.sb .tn{display:flex;flex-direction:column;line-height:1.15}
+.sb .tn small{font-size:13px;font-weight:500;color:#a9c3de}
+.sb .tn small.sv{color:var(--ball);font-weight:700}
+.dot{width:14px;height:14px;border-radius:50%;display:inline-block;border:2px solid #fff;flex:none}
+.lv{display:flex;gap:3px}
+.lv i{width:11px;height:11px;border-radius:50%;background:var(--ball);border:2px solid var(--ball)}
+.lv i.x{background:none;border-color:#6f93b8}
+svg.ct{width:100%;height:auto;max-height:46vh;display:block;border-radius:12px}
+.ct .nm{font-size:1.5px;font-weight:700;fill:#fff;text-anchor:middle;paint-order:stroke;stroke:#0e3762;stroke-width:.4px}
+.ct .lb{font-size:1.3px;fill:#fff;opacity:.85;text-anchor:middle;font-weight:500}
+.ct .an{font-size:1.45px;fill:#e2f13c;font-weight:700;text-anchor:middle;paint-order:stroke;stroke:#0e3762;stroke-width:.4px}
+.ct .big{font-size:2.6px;fill:#13202d;font-weight:900;text-anchor:middle}
+.ct .pl{transition:transform .6s cubic-bezier(.3,.7,.3,1)}
+.say{display:flex;align-items:center;justify-content:center;gap:10px;font-size:15px;color:#a9c3de;min-height:32px}
+.say b{font-family:"Barlow Condensed",sans-serif;font-size:32px;line-height:1;color:var(--ball)}
+.say b.old{color:#7f9dbd}
+.go{background:var(--ball);color:#13202d;font-weight:700;width:100%}
+.ms{background:#ffffff14;border-radius:10px;padding:8px 12px;font-size:15.5px;line-height:1.6;min-height:3.4em;margin:0;color:#fff;max-width:none}
+.ghost{border-color:#ffffff55;color:#fff;width:100%}
 
-/* 下方 */
-.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:24px}
-@media(max-width:900px){.rules{grid-template-columns:minmax(0,1fr)}}
-.card{background:var(--card);border-radius:18px;padding:22px}
-.card p{color:var(--mute);margin:0}
-.vs{display:flex;gap:10px;margin:14px 0}
-.vs div{flex:1;border-radius:12px;padding:10px 12px;font-weight:700;text-align:center}
-.vs .y{background:var(--ball);color:#13202d}
-.vs .n{border:2px dashed var(--line);color:var(--mute)}
-.ex{display:grid;gap:8px;margin:14px 0}
-.ex div{display:flex;justify-content:space-between;align-items:center;background:var(--bg);border-radius:10px;padding:6px 14px}
-.ex b{font-family:"Barlow Condensed",sans-serif;font-size:26px}
-.ex .ok{color:var(--hl);font-weight:700}
-.ex .go{color:var(--redk);font-weight:700}
-.big{display:flex;gap:8px;justify-content:center;margin:12px 0}
-.big div{text-align:center}
-.big b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:60px;line-height:1;color:var(--hl)}
-.big span{font-size:13px;color:var(--mute)}
-.big i{font-style:normal;font-family:"Barlow Condensed",sans-serif;font-size:44px;color:var(--mute)}
+/* 喊分數字 */
+.call{display:flex;gap:4px;align-items:flex-start;justify-content:center}
+.call button{flex:1;max-width:96px;padding:4px 2px 6px;border-radius:14px;text-align:center;border-color:#ffffff22;color:#fff}
+.call button b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:58px;line-height:1;color:var(--ball)}
+.call button>span{display:block;font-size:13px;line-height:1.35;font-weight:700}
+.call .dot{width:11px;height:11px;margin-right:4px;vertical-align:-1px;border-width:1.5px}
+.call button[aria-pressed=true]{background:#ffffff1f;border-color:var(--ball)}
+.call i{font-style:normal;font-family:"Barlow Condensed",sans-serif;font-size:40px;line-height:1.4;color:#6f93b8}
 
-.flow{margin-top:24px;display:grid;gap:14px;justify-items:center}
-.flow .top{background:var(--deep);color:#fff;font-weight:900;font-size:20px;border-radius:999px;padding:10px 28px}
-.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;width:100%}
-@media(max-width:700px){.split{grid-template-columns:minmax(0,1fr)}}
-.br{border:2px solid var(--line);border-radius:18px;padding:18px}
-.br h3{display:flex;align-items:center;gap:10px}
-.br h3 em{font-style:normal;font-size:14px;font-weight:700;border-radius:999px;padding:2px 12px}
-.br.s h3 em{background:var(--ball);color:#13202d}
-.br.r h3 em{background:var(--card);color:var(--mute)}
-.chain{list-style:none;margin:0;padding:0;display:grid;gap:22px}
-.chain li{position:relative;background:var(--card);border-radius:12px;padding:10px 14px}
-.chain li+li::before{content:"↓";position:absolute;top:-23px;left:22px;color:var(--mute);font-weight:700}
-.chain li.hot{background:var(--ball);color:#13202d;font-weight:700}
-.fork{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.fork div{background:var(--bg);border-radius:12px;padding:10px 14px;font-size:15.5px}
-.fork b{display:block}
+.zero .big{font-family:"Barlow Condensed",sans-serif;font-size:clamp(72px,16vw,110px);line-height:.9;color:var(--ball);display:block;margin:0 0 10px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:clamp(20px,4vw,48px);align-items:start}
+@media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}}
 
-.sides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,1.3fr);gap:24px;align-items:center;margin-top:24px}
-@media(max-width:900px){.sides{grid-template-columns:repeat(2,minmax(0,1fr))}.sides .txt{grid-column:1/-1}}
-.half{text-align:center}
-.half svg{width:100%;max-width:220px;height:auto}
-.half b{display:block;font-size:18px}
-.half span{color:var(--mute);font-size:15px}
-.txt p{color:var(--mute)}
-.txt strong{color:var(--ink)}
+/* 一張圖記住 */
+.flow{display:grid;gap:10px;margin-top:18px}
+.row{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr);border-radius:14px;overflow:hidden;background:var(--card)}
+.row>div{padding:10px 16px}
+.row>div:first-child{background:var(--deep);color:#fff;font-weight:700}
+.row.y>div:first-child{background:var(--ball);color:#13202d}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr)}}
 
-.box{background:var(--deep);color:#fff;border-radius:18px;padding:22px 24px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;margin-top:24px}
-.box b.num{font-size:64px;line-height:1;color:var(--ball)}
-.box p{margin:0;color:#d4e3f3}
-@media(max-width:600px){.box{grid-template-columns:minmax(0,1fr)}}
-
-table{width:100%;border-collapse:collapse;margin-top:20px}
-th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-size:14px;color:var(--mute);font-weight:500}
-td.c{font-family:"Barlow Condensed",sans-serif;font-size:26px;font-weight:700;color:var(--hl);white-space:nowrap}
-td .t{display:inline-block;border-radius:999px;padding:0 10px;font-weight:700;font-size:14px;white-space:nowrap}
-.t0{background:var(--red);color:#fff}.t1{background:var(--card);color:var(--ink);border:1px solid var(--line)}
-td button{background:none;border-color:var(--line);color:var(--hl);font-size:14px;padding:4px 12px;white-space:nowrap}
-.scroll{overflow-x:auto}
-
-details{border-bottom:1px solid var(--line);padding:14px 0}
-summary{cursor:pointer;font-weight:700;font-size:18px;min-height:32px}
-details p{color:var(--mute);margin:10px 0 0}
-footer{background:var(--deep);color:#c4d6ea;font-size:14px}
-footer p{margin:0;max-width:60em}
-@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:5.5em;margin-inline-start:-6em;color:var(--mute);font-size:13px;font-family:"Noto Sans TC",sans-serif;font-weight:400}}
-@media(prefers-reduced-motion:reduce){#court .pl,#court .zone{transition:none}}
+/* 練習 */
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btns button{font-weight:700}
+#wR{background:var(--red);color:#fff}#wW{background:#fff;color:var(--deep)}
+.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tools button{padding:8px 6px}
+.quiz{display:grid;gap:8px}
+.quiz:empty{display:none}
+.quiz p{margin:0;text-align:center;font-weight:700;color:#fff}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.opts button{font-family:"Barlow Condensed",sans-serif;font-size:30px;font-weight:700;line-height:1;background:#ffffff14;border-color:#ffffff33;color:#fff;padding:8px 4px}
+.opts button:disabled{opacity:.55;cursor:default}
+.opts button.ok,.opts button.ng{opacity:1}
+.opts button.ok{background:var(--ball);color:#13202d;border-color:var(--ball)}
+.opts button.ng{border-color:var(--red);color:#ffb4aa;text-decoration:line-through}
+.quiz .r{color:var(--ball)}.quiz .w{color:#ffb4aa}
+.lvx .lv{display:inline-flex;vertical-align:-1px;margin:0 3px}
+#msg.end{background:var(--ball);color:#13202d;font-weight:700}
+footer{font-size:14px;color:var(--mute)}
+@media(prefers-reduced-motion:reduce){.ct .pl{transition:none}}
 </style>
-<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 
-<section id="play" class="band">
+<header class="band dk">
 <div class="wrap">
-  <h1>匹克球計分：只有發球方能得分</h1>
-  <p class="lead">雙打，先拿到 11 分的一隊就贏得這一局。下面這座球場可以直接按按看：選一隊贏下這一球，就會看到分數、喊分和站位怎麼變。</p>
-
-  <div class="stage">
+  <h1>匹克球雙打計分</h1>
+  <p>每一段都有按鈕，按按看就懂。</p>
+  <div class="two" style="margin-top:24px">
     <div>
-      <svg id="court" viewBox="-5 -2.4 54 24.8" role="img" aria-label="匹克球場俯視圖，左半邊是紅隊，右半邊是白隊">
-        <rect x="-5" y="-2.4" width="54" height="24.8" fill="var(--surr)"/>
-        <rect x="0" y="0" width="44" height="20" fill="var(--court)"/>
-        <rect x="15" y="0" width="14" height="20" fill="var(--kit)"/>
-        <rect class="zone" id="z0R" x="0" y="10" width="15" height="10"/>
-        <rect class="zone" id="z0L" x="0" y="0" width="15" height="10"/>
-        <rect class="zone" id="z1R" x="29" y="0" width="15" height="10"/>
-        <rect class="zone" id="z1L" x="29" y="10" width="15" height="10"/>
-        <g fill="none" stroke="#fff" stroke-width=".22">
-          <rect x="0" y="0" width="44" height="20"/>
-          <line x1="15" y1="0" x2="15" y2="20"/><line x1="29" y1="0" x2="29" y2="20"/>
-          <line x1="0" y1="10" x2="15" y2="10"/><line x1="29" y1="10" x2="44" y2="10"/>
-        </g>
-        <line x1="22" y1="-1.2" x2="22" y2="21.2" stroke="#0a2440" stroke-width=".55"/>
-        <circle cx="22" cy="-1.2" r=".45" fill="#0a2440"/><circle cx="22" cy="21.2" r=".45" fill="#0a2440"/>
-        <text class="q" x="18.5" y="10.4" text-anchor="middle">廚房</text>
-        <text class="q" x="25.5" y="10.4" text-anchor="middle">廚房</text>
-        <text class="q" x="22" y="-1.7" text-anchor="middle">球網</text>
-        <text class="q" x="7.5" y="19.2" text-anchor="middle">紅隊右區</text>
-        <text class="q" x="7.5" y="1.5" text-anchor="middle">紅隊左區</text>
-        <text class="q" x="36.5" y="1.5" text-anchor="middle">白隊右區</text>
-        <text class="q" x="36.5" y="19.2" text-anchor="middle">白隊左區</text>
-        <path id="arc" fill="none" stroke="var(--ball)" stroke-width=".3" stroke-dasharray=".8 .6"/>
-        <circle id="land" r=".55" fill="var(--ball)"/>
-        <g id="pls"></g>
-      </svg>
-      <p class="note" style="margin-top:10px">從上方往下看的球場。「左、右」是以球員面向球網時的左右手來分；黃色區域是發球員站的位置，淡黃色是發球要落進的區域。球員名字只是示範。</p>
+      <h2>發球方、接球方與喊分</h2>
+      <p><b style="color:#fff">發球方</b>：正在發球的那一隊，只有發球方能得分。<br><b style="color:#fff">接球方</b>：接發球的那一隊，贏了不得分，但會搶到發球。</p>
+      <p>發球要打到<b style="color:#fff">斜對角</b>，由對面斜對角的那個人接球。</p>
+      <p>發球前要喊三個數字：<b style="color:#fff">發球方的分數 – 接球方的分數 – 第幾位發球</b>。點卡片上的數字看看，也可以換對方發球，看喊分怎麼跟著變。</p>
+      <p class="lvx"><b style="color:#fff">計分板上的黃球</b>：發球方這一輪還剩幾個人能發。<span class="lv"><i></i><i></i></span> 兩個人都還能發，<span class="lv"><i class="x"></i><i></i></span> 只剩最後一位。</p>
     </div>
-
-    <div class="panel">
-      <div class="call">
-        <small>發球前要大聲喊出的分數</small>
-        <div class="digits" id="digits"></div>
-        <p id="who"></p>
-      </div>
-      <div>
-        <p class="ask">這一球誰贏？</p>
-        <div class="btns">
-          <button id="wR">紅隊贏</button>
-          <button id="wW">白隊贏</button>
-        </div>
-      </div>
-      <div id="msg" aria-live="polite"></div>
-      <div class="tools">
-        <button id="undo">上一步</button>
-        <button id="reset">重新開始</button>
-      </div>
+    <div class="card">
+      <div class="call" role="group" aria-label="喊分的三個數字" id="digits"></div>
+      <div id="callpic"></div>
+      <p class="ms" id="cx"></p>
+      <button class="ghost" id="cF"></button>
     </div>
   </div>
+</div>
+</header>
+
+<main class="band">
+<div class="wrap">
+  <h2>五個觀念</h2>
+  <p class="sub">球場是從紅隊背後看：紅隊在下面，畫面的左右就是紅隊的左右。名字只是示範。</p>
+  <div class="grid" id="ideas"></div>
+</div>
+</main>
+
+<section class="band zero dk">
+<div class="wrap two">
+  <div>
+    <h2>特別規則：開局喊 0–0–2</h2>
+    <span class="big">0–0–2</span>
+    <p>開局先發球的那一隊，<b style="color:#fff">只有一個人能發</b>，所以喊「0–0–2」，表示已經是最後一位。他一輸球，<b style="color:#fff">不換隊友，直接換對方發</b>。</p>
+    <p>之後每一輪，兩個人都能各發一次。</p>
+  </div>
+  <div id="zero"></div>
 </div>
 </section>
 
 <section class="band">
 <div class="wrap">
-  <h2>記住三件事，就會計分</h2>
-  <div class="rules">
-    <div class="card">
-      <h3>只有發球方能得分</h3>
-      <div class="vs"><div class="y">發球方贏球<br>+1 分</div><div class="n">接發球方贏球<br>不加分</div></div>
-      <p>接發球方贏了，得到的是「發球權」，要等自己發球時贏球才會加分。</p>
-    </div>
-    <div class="card">
-      <h3>先拿到 11 分就贏</h3>
-      <div class="ex">
-        <div><b>11 : 4</b><span class="ok">獲勝</span></div>
-        <div><b>11 : 10</b><span class="ok">獲勝</span></div>
-        <div><b>10 : 10</b><span class="go">還沒結束</span></div>
-      </div>
-      <p>不用領先 2 分，誰先拿到第 11 分，這局就結束。</p>
-    </div>
-    <div class="card">
-      <h3>雙打喊三個數字</h3>
-      <div class="big">
-        <div><b>5</b><span>發球方</span></div><i>–</i>
-        <div><b>3</b><span>接發球方</span></div><i>–</i>
-        <div><b>1</b><span>第幾發球員</span></div>
-      </div>
-      <p>發球員永遠先喊<strong>自己隊</strong>的分數，再喊對方分數，最後喊自己是第 1 還是第 2 發球員。</p>
-    </div>
-  </div>
-</div>
-</section>
-
-<section class="band" style="padding-top:0">
-<div class="wrap">
-  <h2>一球打完之後，看這張圖</h2>
+  <h2>一張圖記住</h2>
   <div class="flow">
-    <div class="top">這一球誰贏？</div>
-    <div class="split">
-      <div class="br s">
-        <h3>發球方贏 <em>得分</em></h3>
-        <ol class="chain">
-          <li class="hot">發球方 +1 分</li>
-          <li>發球員和隊友左右交換位置</li>
-          <li>同一個人換到另一邊，繼續發球</li>
-        </ol>
-      </div>
-      <div class="br r">
-        <h3>接發球方贏 <em>不得分</em></h3>
-        <ol class="chain">
-          <li>分數不變，雙方都不換位置</li>
-          <li>
-            <div class="fork">
-              <div><b>剛才是第 1 發球員</b>換隊友發球，成為第 2 發球員</div>
-              <div><b>剛才是第 2 發球員</b>換對方發球（換發球，Side out）</div>
-            </div>
-          </li>
-          <li>換對方發球時，由對方<strong>站在右邊</strong>的人先發，他就是第 1 發球員</li>
-        </ol>
-      </div>
-    </div>
+    <div class="row"><div>開局</div><div>先發的隊只有一個人能發，喊 0–0–2</div></div>
+    <div class="row y"><div>發球方贏</div><div>得 1 分，發球的人和隊友換邊，繼續發</div></div>
+    <div class="row"><div>發球方輸</div><div>不加分。第 1 位輸 → 換隊友發；第 2 位也輸 → 換對方發</div></div>
+    <div class="row"><div>換對方發球</div><div>由他們站在右邊的人先發</div></div>
+    <div class="row y"><div>比賽結束</div><div>先拿到 11 分的一隊獲勝</div></div>
   </div>
 </div>
 </section>
 
-<section class="band" style="padding-top:0">
+<section class="band dk" id="play">
 <div class="wrap">
-  <h2>誰站右邊？看本隊分數是單數還是雙數</h2>
-  <div class="sides">
-    <div class="half">
-      <svg viewBox="-1 -3 22 31" aria-label="本隊分數為雙數時，開局站右邊的人在右邊">
-        <text x="10" y="-1" font-size="2" text-anchor="middle" fill="var(--mute)">球網</text>
-        <rect x="0" y="0" width="20" height="22" fill="var(--court)"/>
-        <rect x="0" y="0" width="20" height="7" fill="var(--kit)"/>
-        <rect x="10" y="7" width="10" height="15" fill="var(--ball)" opacity=".35"/>
-        <g fill="none" stroke="#fff" stroke-width=".3"><rect x="0" y="0" width="20" height="22"/><line x1="0" y1="7" x2="20" y2="7"/><line x1="10" y1="7" x2="10" y2="22"/></g>
-        <circle cx="15" cy="25" r="1.8" fill="var(--red)" stroke="#fff" stroke-width=".3"/>
-        <circle cx="5" cy="25" r="1.8" fill="none" stroke="var(--red)" stroke-width=".4" stroke-dasharray=".8 .5"/>
-      </svg>
-      <b>本隊 0、2、4、6…（雙數）</b><span>開局站右邊的人，在右邊</span>
-    </div>
-    <div class="half">
-      <svg viewBox="-1 -3 22 31" aria-label="本隊分數為單數時，開局站右邊的人換到左邊">
-        <text x="10" y="-1" font-size="2" text-anchor="middle" fill="var(--mute)">球網</text>
-        <rect x="0" y="0" width="20" height="22" fill="var(--court)"/>
-        <rect x="0" y="0" width="20" height="7" fill="var(--kit)"/>
-        <rect x="0" y="7" width="10" height="15" fill="var(--ball)" opacity=".35"/>
-        <g fill="none" stroke="#fff" stroke-width=".3"><rect x="0" y="0" width="20" height="22"/><line x1="0" y1="7" x2="20" y2="7"/><line x1="10" y1="7" x2="10" y2="22"/></g>
-        <circle cx="5" cy="25" r="1.8" fill="var(--red)" stroke="#fff" stroke-width=".3"/>
-        <circle cx="15" cy="25" r="1.8" fill="none" stroke="var(--red)" stroke-width=".4" stroke-dasharray=".8 .5"/>
-      </svg>
-      <b>本隊 1、3、5、7…（單數）</b><span>開局站右邊的人，換到左邊</span>
-    </div>
-    <div class="txt">
-      <p><strong>記這一條就好：</strong>每局一開始站在右邊的那位，只要本隊分數是雙數，就一定在右邊；單數就在左邊。隊友永遠站另一邊。</p>
-      <p>不確定站對沒有時，用這條就能馬上檢查。接發球的一方也一樣適用。</p>
-      <p>發球要斜對角，打進對面的發球區，而且不能落在網前的「廚房」（非截擊區）。</p>
-    </div>
-  </div>
-
-  <div class="box">
-    <b class="num">0–0–2</b>
-    <p><strong style="color:#fff">雙打開局的特例。</strong>每局第一個發球的隊伍只有一位發球員，所以開局喊「0–0–2」，意思是「已經是第 2 發球員了」。這一位丟掉發球權後，就直接換對方發球；之後每一輪兩位隊友都能各發一次。</p>
+  <h2>換你喊喊看</h2>
+  <p>從開局 0–0–2 開始，選這一球哪一隊贏，再選出下一球要喊的分數。</p>
+  <div class="card" style="margin-top:16px">
+    <div id="pc"></div>
+    <div class="say" id="pn"></div>
+    <div id="quiz" class="quiz" aria-live="polite"></div>
+    <div class="btns"><button id="wR">紅隊贏這一球</button><button id="wW">白隊贏這一球</button></div>
+    <p class="ms" id="msg" aria-live="polite"></p>
+    <div class="tools"><button class="ghost" id="undo">上一步</button><button class="ghost" id="reset">重新開始</button><button class="ghost" id="qm" aria-pressed="true">測驗：開</button></div>
   </div>
 </div>
-</section>
-
-<section class="band" style="padding-top:0">
-<div class="wrap">
-  <h2>跟著一局雙打走一遍</h2>
-  <p style="color:var(--mute)">每一列是一球的結果。按「在球場上看」，上方球場會跳到那一刻。</p>
-  <div class="scroll">
-    <table class="stack">
-      <thead><tr><th>第幾球</th><th>誰贏</th><th>發生什麼事</th><th>下一球喊分</th><th></th></tr></thead>
-      <tbody id="demo"></tbody>
-    </table>
-  </div>
-</div>
-</section>
-
-<section class="band" style="padding-top:0">
-<div class="wrap">
-  <h2>新手常問</h2>
-  <details><summary>接發球方贏了，為什麼不加分？</summary><p>這就是「發球得分制」：只有發球的一方贏球才能得分。接發球方贏球的好處是搶回發球權，下一球輪到自己發，才有機會得分。</p></details>
-  <details><summary>喊分是喊誰的分數在前面？</summary><p>永遠是發球方的分數在前。所以同一個比分，換對方發球時喊出來的數字順序會倒過來，例如紅隊 3 分、白隊 5 分，紅隊發球喊「3–5」，白隊發球喊「5–3」。</p></details>
-  <details><summary>打到 10 : 10 怎麼辦？</summary><p>不用領先 2 分。10 : 10 時，發球的一方只要再贏一球，就以 11 : 10 獲勝；接發球的一方要先搶回發球權，才有機會拿到第 11 分。</p></details>
-  <details><summary>接發球的一方需要換位置嗎？</summary><p>不需要。只有發球方得分時，發球員才和隊友左右交換；接發球方不論輸贏都站原位。</p></details></div>
 </section>
 
 <footer class="band">
-<div class="wrap">
-  <p>本頁規則：雙打、發球得分制（side-out scoring），先拿到 11 分的一隊獲勝。給第一次接觸匹克球的人快速入門。</p>
-</div>
+<div class="wrap"><p>本頁規則：雙打、只有發球方能得分，先拿到 11 分的一隊獲勝。</p></div>
 </footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#fff"/></marker>
+  <marker id="ay" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e2f13c"/></marker>
+</defs></svg>
 
 <script>
 {
-const N=[['阿明','阿華'],['小美','小婷']],T=['紅隊','白隊'],TC=['var(--red)','#fff'];
+const N=[['阿明','阿華'],['小美','小婷']],T=['紅隊','白隊'],TC=['#ef4a36','#fff'];
 const $=i=>document.getElementById(i);
-const init=()=>({sc:[0,0],s:0,n:2,who:0,p:[[0,1],[0,1]],f:true,over:false,
-  msg:'開局由紅隊先發球。雙打開局喊「0–0–2」：第一輪只有一位發球員。選一隊贏下這一球試試看。'});
-const side=o=>o.p[o.s][0]===o.who?'R':'L';
-const call=o=>[o.sc[o.s],o.sc[1-o.s],o.n];
 const zh=x=>x==='R'?'右':'左';
+const call=o=>[o.sc[o.s],o.sc[1-o.s],o.n].join('–');
 
-function step(st,w){
-  const o=JSON.parse(JSON.stringify(st)),s=o.s,r=1-s,sv=N[s][o.who];
+/* 規則：p 是每隊 [站右邊的人, 站左邊的人] */
+const st=(sc,s,n,who,p,f=false)=>({sc,s,n,who,p,f,over:false});
+const init=()=>({...st([0,0],0,2,0,[[0,1],[0,1]],true),msg:'開局：紅隊阿明發球，喊 0–0–2。'});
+const sideOf=(o,t,i)=>o.p[t][0]===i?'R':'L';
+function step(st0,w){
+  const o=JSON.parse(JSON.stringify(st0)),s=o.s,r=1-s,sv=N[s][o.who];
   if(o.over)return o;
+  o.a={};
   if(w===s){
     o.sc[s]++;o.p[s].reverse();
-    o.msg=o.sc[s]>=11?`${T[s]}以 ${o.sc[s]} : ${o.sc[r]} 拿下這局！先拿到 11 分就獲勝。`
-      :`${T[s]}是發球方，贏球得 1 分（${o.sc[s]-1} → ${o.sc[s]}）。${sv}和隊友左右交換，換到${zh(side(o))}邊繼續發球。`;
-    if(o.sc[s]>=11)o.over=true;
+    if(o.sc[s]>=11){o.over=true;o.msg=`${T[s]}先拿到 11 分，以 ${o.sc[s]} : ${o.sc[r]} 獲勝！`}
+    else{o.msg=`${T[s]}得 1 分！${sv}和隊友交換，換到${zh(sideOf(o,s,o.who))}邊繼續發。`;o.a={swap:s}}
   }else if(o.n===1){
     o.n=2;o.who=1-o.who;
-    o.msg=`${T[w]}是接發球方，贏球不加分。${sv}是第 1 發球員，所以換隊友${N[s][o.who]}發球（第 2 發球員），大家站位不動。`;
+    o.msg=`發球方輸了，不加分。換隊友${N[s][o.who]}發。`;o.a={ring:[s,o.who,'換他發']};
   }else{
-    const why=o.f?'開局第一輪只有一位發球員（0–0–2），':`${sv}已經是第 2 發球員，`;
+    const why=o.f?'開局只有一次機會，':'兩個人都發過了，';
     o.s=w;o.n=1;o.who=o.p[w][0];o.f=false;
-    o.msg=`${T[w]}是接發球方，贏球不加分，但拿到發球權。${why}換${T[w]}發球（Side out），由站在右邊的${N[w][o.who]}當第 1 發球員。`;
+    o.msg=`發球方輸了，不加分。${why}換${T[w]}發球，由右邊的${N[w][o.who]}先發。`;o.a={ring:[w,o.who,'右邊先發']};
   }
   return o;
 }
 
-/* 球員圖形 */
-const g=$('pls');
-g.innerHTML=[0,1].map(t=>[0,1].map(i=>`<g class="pl" id="p${t}${i}"><circle r="1.5" fill="${TC[t]}" stroke="${t?'#0e3762':'#fff'}" stroke-width=".25"/><circle class="bl" cx="1.6" cy="-1.3" r=".6" fill="var(--ball)" stroke="#0e3762" stroke-width=".12"/><text class="nm" y="3">${N[t][i]}</text></g>`).join('')).join('');
-const Y=(t,sd)=>(t===0)===(sd==='R')?15:5;
-
-let cur=init(),hist=[];
-
-function draw(){
-  const o=cur,sd=side(o),s=o.s,r=1-s;
-  for(const t of[0,1])for(const i of[0,1]){
-    const el=$('p'+t+i),srv=t===s&&i===o.who;
-    const ps=o.p[t][0]===i?'R':'L';
-    const x=t===0?(srv?-2.3:3.6):(srv?46.3:40.4);
-    el.style.transform=`translate(${x}px,${Y(t,ps)}px)`;
-    el.querySelector('.bl').style.display=srv?'':'none';
-  }
-  for(const t of[0,1])for(const z of['R','L'])$('z'+t+z).setAttribute('class','zone'+(t===s&&z===sd?' on':t===r&&z===sd?' tg':''));
-  const sx=s===0?-2.3:46.3,sy=Y(s,sd),tx=r===0?7.5:36.5,ty=Y(r,sd);
-  $('arc').setAttribute('d',`M${sx} ${sy}Q22 ${(sy+ty)/2-5} ${tx} ${ty}`);
-  $('land').setAttribute('cx',tx);$('land').setAttribute('cy',ty);
-  const c=call(o),lb=['發球方','接發球方','第幾發球員'];
-  $('digits').innerHTML=c.map((v,i)=>`<div><b>${v}</b><span>${i===2?'第 '+v+' 發球員':`${lb[i]}<br>${T[i?r:s]}`}</span></div>`).join('<i>–</i>');
-  $('who').textContent=o.over?'這局結束了':`${T[s]} ${N[s][o.who]} 發球，站在${zh(sd)}邊`;
-  $('msg').textContent=o.msg;$('msg').className=o.over?'win':'';
-  $('wR').disabled=$('wW').disabled=o.over;$('undo').disabled=!hist.length;
+/* 直向球場：白隊在上、紅隊在下，網在 y=14 */
+const X=(t,sd)=>(t===0)===(sd==='R')?15:5;
+const pos=(o,t,i)=>{const sv=!o.over&&t===o.s&&i===o.who;return[X(t,sideOf(o,t,i)),t===0?(sv?30.6:25):(sv?-2.6:3)]};
+function Court(host){
+  host.innerHTML=`<div class="sb"></div><svg class="ct" viewBox="-2 -7 24 42" role="img">
+  <rect x="-2" y="-7" width="24" height="42" fill="#164a80"/>
+  <rect x="0" y="0" width="20" height="28" fill="#2d6db4"/><rect x="0" y="10" width="20" height="8" fill="#3b82cc"/>
+  <g class="hl"></g><g class="zn"></g>
+  <g fill="none" stroke="#fff" stroke-width=".25"><rect x="0" y="0" width="20" height="28"/><line x1="0" y1="10" x2="20" y2="10"/><line x1="0" y1="18" x2="20" y2="18"/><line x1="10" y1="0" x2="10" y2="10"/><line x1="10" y1="18" x2="10" y2="28"/></g>
+  <line x1="-1" y1="14" x2="21" y2="14" stroke="#0a2440" stroke-width=".6"/>
+  <text class="lb" x="10" y="12.6">廚房</text><text class="lb" x="10" y="16.4">廚房</text>
+  <text class="lb" x="15" y="20.4">紅隊右邊</text><text class="lb" x="5" y="20.4">紅隊左邊</text>
+  <text class="lb" x="5" y="8.6">白隊右邊</text><text class="lb" x="15" y="8.6">白隊左邊</text>
+  ${[0,1].map(t=>[0,1].map(i=>`<g class="pl" data-p="${t}${i}"><circle r="1.7" fill="${TC[t]}" stroke="${t?'#0e3762':'#fff'}" stroke-width=".3"/><circle class="bl" cx="1.9" cy="-1.4" r=".7" fill="#e2f13c" stroke="#0e3762" stroke-width=".15"/><text class="nm" y="${t===0?3.5:-2.5}">${N[t][i]}</text></g>`).join('')).join('')}
+  <g class="ann"></g></svg>`;
+  const q=c=>host.querySelector(c),svg=q('svg');
+  return{set(o,a={}){
+    const s=o.s,sd=sideOf(o,s,o.who);
+    q('.sb').style.display=a.nosb?'none':'';
+    q('.sb').innerHTML=[0,1].map(t=>`<div class="t${a.sbh===t?' hi':''}"><span class="dot" style="background:${TC[t]}"></span><span class="tn">${T[t]}${o.over?'':`<small class="${t===s?'sv':''}">${t===s?'發球方':'接球方'}</small>`}</span><span class="s">${o.sc[t]}</span>${!o.over&&t===s?`<span class="lv" title="這一輪還能發球的人數">${o.n===1?'<i></i><i></i>':'<i class="x"></i><i></i>'}</span>`:''}</div>`).join('');
+    q('.hl').innerHTML=a.half!=null?`<rect x="-2" y="${a.half===0?14:-7}" width="24" height="21" fill="#e2f13c" opacity=".25"/><text class="an" x="${a.half===0?5.5:14.5}" y="${a.half===0?34:-4.6}" style="font-size:1.8px">${a.half===s?'發球方':'接球方'}：${T[a.half]}</text>`:'';
+    q('.zn').innerHTML=o.over?'':`<rect x="${X(s,sd)-5}" y="${s===0?18:0}" width="10" height="10" fill="#e2f13c" opacity=".32"/><rect x="${X(1-s,sd)-5}" y="${s===0?0:18}" width="10" height="10" fill="#e2f13c" opacity=".12"/>`;
+    for(const t of[0,1])for(const i of[0,1]){
+      const g=q(`[data-p="${t}${i}"]`),[x,y]=pos(o,t,i);
+      g.style.transform=`translate(${x}px,${y}px)`;
+      g.querySelector('.bl').style.display=!o.over&&t===s&&i===o.who?'':'none';
+    }
+    let an='';
+    if(a.swap!=null){const y=a.swap===0?28.7:-.7,d=a.swap===0?2.6:-2.6;
+      an+=`<path d="M6.8 ${y}Q10 ${y+d} 13.2 ${y}" fill="none" stroke="#fff" stroke-width=".35" marker-start="url(#ah)" marker-end="url(#ah)"/><text class="an" x="10" y="${y+d+(a.swap===0?2:-1)}">交換</text>`}
+    if(a.serve){const[x1,y1]=pos(o,s,o.who),x2=X(1-s,sd),y2=s===0?5:23;
+      an+=`<path d="M${x1} ${y1+(s===0?-2:2)}Q${(x1+x2)/2+3} ${(y1+y2)/2} ${x2} ${y2}" fill="none" stroke="#e2f13c" stroke-width=".35" stroke-dasharray="1 .7" marker-end="url(#ay)"/>`}
+    if(a.pass){const[x1,y1]=a.pass[0],[x2,y2]=a.pass[1];
+      an+=`<path d="M${x1} ${y1}Q${(x1+x2)/2+4} ${(y1+y2)/2} ${x2} ${y2+2.6}" fill="none" stroke="#e2f13c" stroke-width=".35" stroke-dasharray="1 .7" marker-end="url(#ay)"/>`}
+    if(a.recv&&!o.over){const r=1-s,[x,y]=pos(o,r,o.p[r][sd==='R'?0:1]);
+      an+=`<text class="an" x="${x+(x<10?5.4:-5.4)}" y="${y+.5}">接球</text>`}
+    if(a.ring){const[t,i,l]=a.ring,[x,y]=pos(o,t,i);
+      an+=`<circle cx="${x}" cy="${y}" r="2.8" fill="none" stroke="#e2f13c" stroke-width=".35" stroke-dasharray=".9 .5"/><text class="an" x="${x+(x<10?6:-6)}" y="${y+.5}">${l}</text>`}
+    if(o.over){const w=o.sc[0]>o.sc[1]?0:1;an+=`<rect x="2" y="11.6" width="16" height="4.8" rx="1" fill="#e2f13c"/><text class="big" x="10" y="15">${T[w]}獲勝</text>`}
+    q('.ann').innerHTML=an;
+    svg.setAttribute('aria-label',a.label||o.msg||'球場圖');
+  }};
 }
-const go=w=>{if(cur.over)return;hist.push(cur);cur=step(cur,w);draw()};
-$('wR').onclick=()=>go(0);$('wW').onclick=()=>go(1);
-$('undo').onclick=()=>{if(hist.length){cur=hist.pop();draw()}};
-$('reset').onclick=()=>{cur=init();hist=[];draw()};
 
-/* 示範一局 */
-const seq=[0,1,1,0,1,0,0,1,0],states=[init()];
-seq.forEach(w=>states.push(step(states[states.length-1],w)));
-$('demo').innerHTML=seq.map((w,i)=>`<tr><td class="num" style="font-size:20px">${i+1}</td><td><span class="t t${w}">${T[w]}贏</span></td><td>${states[i+1].msg}</td><td class="c">${call(states[i+1]).join('–')}</td><td><button data-i="${i+1}">在球場上看</button></td></tr>`).join('');
-$('demo').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=+b.dataset.i;hist=states.slice(0,k);cur=states[k];draw();$('play').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+/* 發球方、接球方與喊分：紅隊 4 分（雙數）、白隊 3 分（單數），第 1 位發球都站在右邊 */
+{
+  const ct=Court($('callpic'));let sel=0,srv=0;
+  const S=[st([4,3],0,1,0,[[0,1],[1,0]]),st([4,3],1,1,1,[[0,1],[1,0]])];
+  const draw=()=>{
+    const o=S[srv],r=1-srv,sv=N[srv][o.who],c=call(o).split('–');
+    const lb=[[TC[srv],T[srv],'發球方'],[TC[r],T[r],'接球方'],['#e2f13c',sv,'第 1 位']];
+    $('digits').innerHTML=c.map((v,i)=>`<button data-i="${i}" aria-pressed="${sel===i}"><b>${v}</b><span><span class="dot" style="background:${lb[i][0]}"></span>${lb[i][1]}<br>${lb[i][2]}</span></button>`).join('<i>–</i>');
+    ct.set(o,{serve:true,recv:true,...(sel===0?{sbh:srv,half:srv}:sel===1?{sbh:r,half:r}:{ring:[srv,o.who,'第 1 位']})});
+    $('cx').textContent=[`${c[0]}：${T[srv]}是發球方，先喊自己隊的分數。`,
+      `${c[1]}：${T[r]}是接球方，分數放第二個。`,
+      `1：${sv}是第 1 位發球，站在右邊先發。計分板旁兩顆黃球，表示兩個人都還能發；${sv}輸了換隊友發，就變成 2，黃球剩一顆。`][sel];
+    $('cF').textContent=srv===0?'換白隊發球（喊分會變成 3–4–1）':'換回紅隊發球（喊分變回 4–3–1）';
+  };
+  $('digits').onclick=e=>{const b=e.target.closest('button');if(b){sel=+b.dataset.i;draw()}};
+  $('cF').onclick=()=>{srv=1-srv;draw()};
+  draw();
+}
+
+/* 示範卡片：球場、喊分、按鈕、說明放在一起 */
+function Demo(host,frames){
+  host.innerHTML=`<div class="card"><div class="cv"></div><div class="say"></div><button class="go"></button><p class="ms" aria-live="polite"></p></div>`;
+  const ct=Court(host.querySelector('.cv')),bt=host.querySelector('.go');let k=0;
+  const draw=()=>{const f=frames[k];
+    ct.set(f.o,f.a||{});
+    bt.textContent=f.btn;
+    host.querySelector('.say').innerHTML=f.o.over?'':`喊分 ${f.prev?`<b class="old">${f.prev}</b> → `:''}<b>${call(f.o)}</b>`;
+    host.querySelector('.ms').textContent=f.msg;
+  };
+  bt.onclick=()=>{k=(k+1)%frames.length;draw()};
+  draw();
+}
+
+/* 五個觀念 */
+const b1=st([2,1],0,1,0,[[0,1],[1,0]]),a1=step(b1,0),a2=step(a1,1),a3=step(a2,1);
+const a3b=st([3,2],1,1,0,[[1,0],[0,1]]);
+const b5=st([10,7],0,1,0,[[0,1],[1,0]]),a5=step(b5,0);
+const again='↺ 再看一次';
+const I=[
+ {h:'發球方贏：得 1 分',t:'得分後，發球的人和隊友交換位置，繼續發。接球方不換位置。',
+  f:[{o:b1,btn:'▶ 紅隊（發球方）贏了',msg:'紅隊阿明在右邊發球。'},
+     {o:a1,a:a1.a,prev:call(b1),btn:again,msg:a1.msg}]},
+ {h:'發球方輸：換隊友發',t:'不加分，兩隊都不換位置，球交給隊友。',
+  f:[{o:a1,btn:'▶ 紅隊（發球方）輸了',msg:'阿明是第 1 位發球。'},
+     {o:a2,a:a2.a,prev:call(a1),btn:again,msg:a2.msg}]},
+ {h:'兩個人都輸了：換對方發',t:'換對方發球，喊分改成先喊他們的分數。',
+  f:[{o:a2,btn:'▶ 紅隊（發球方）又輸了',msg:'阿華是第 2 位發球，紅隊最後一次機會。'},
+     {o:a3,a:{pass:[[15,25],[5,-2.6]]},prev:call(a2),btn:again,msg:'換白隊發球。喊分先喊白隊的 1 分，再喊紅隊的 3 分。'}]},
+ {h:'換發球：右邊的人先發',t:'看的是誰站在右邊，不是固定哪個人。',
+  f:[{o:a3,a:{ring:[1,1,'右邊先發']},btn:'換個情況看看',msg:'白隊右邊是小婷，小婷先發。'},
+     {o:a3b,a:{ring:[1,0,'右邊先發']},btn:'換回來',msg:'這次白隊右邊是小美，就由小美先發。'}]},
+ {h:'先拿到 11 分就贏',t:'先拿到 11 分的一隊獲勝。',
+  f:[{o:b5,btn:'▶ 紅隊（發球方）再贏一球',msg:'紅隊 10 分，再得 1 分就贏。'},
+     {o:a5,btn:again,msg:a5.msg}]}
+];
+$('ideas').innerHTML=I.map((x,k)=>`<div class="item"><h3><span class="k">${k+1}</span>${x.h}</h3><p>${x.t}</p><div id="d${k}"></div></div>`).join('');
+I.forEach((x,k)=>Demo($('d'+k),x.f));
+
+/* 0–0–2 */
+{const z0=init(),z1=step(z0,1);
+ Demo($('zero'),[
+  {o:z0,btn:'▶ 開局：紅隊（發球方）輸了',msg:'紅隊旁邊只亮一顆球：這一輪只有一次機會。'},
+  {o:z1,a:z1.a,prev:call(z0),btn:again,msg:'不換隊友，直接換白隊發，由右邊的小美先發。'}]);}
+
+/* 練習 */
+const pc=Court($('pc'));
+let cur={...init(),ok:0,tot:0},hist=[],quiz=true;
+/* 三個選項：正確答案、上一球的喊分（最常見的錯：忘了改），再加一個常見錯誤 */
+function options(o,prev){
+  const c=call(o),[a,b,n]=c.split('–').map(Number);
+  const cand=[prev,[b,a,n],[a,b,3-n],[b,a,3-n],[a+1,b,n],[a,b+1,n]].map(x=>Array.isArray(x)?x.join('–'):x);
+  const pick=[...new Set(cand)].filter(x=>x!==c).slice(0,2);
+  return[c,...pick].sort(()=>Math.random()-.5);
+}
+function draw(){
+  const o=cur,ask=o.q&&o.q.pick==null;
+  pc.set(o,ask?{}:(o.a||{}));
+  const tally=o.tot?`　答對 ${o.ok} / ${o.tot}`:'';
+  $('pn').innerHTML=o.over?`這局結束了${tally}`:ask?`下一球要喊什麼？${tally}`:`下一球喊 <b>${call(o)}</b>${tally}`;
+  if(o.q){const c=call(o);
+    $('quiz').innerHTML=`<div class="opts">${o.q.opts.map(x=>`<button data-v="${x}"${o.q.pick!=null?' disabled':''} class="${o.q.pick==null?'':x===c?'ok':x===o.q.pick?'ng':''}">${x}</button>`).join('')}</div>`
+      +(o.q.pick==null?'':`<p class="${o.q.pick===c?'r':'w'}">${o.q.pick===c?'答對了！':`再想想：正確是 ${c}`}</p>`);
+  }else $('quiz').innerHTML='';
+  $('msg').textContent=ask?'看看球場，選出下一球發球前要喊的三個數字。':o.msg;
+  $('msg').className=o.over?'ms end':'ms';
+  $('wR').disabled=$('wW').disabled=o.over||ask;$('undo').disabled=!hist.length;
+  $('qm').textContent=quiz?'測驗：開':'測驗：關';$('qm').setAttribute('aria-pressed',quiz);
+}
+const go=w=>{if(cur.over||(cur.q&&cur.q.pick==null))return;hist.push(cur);const prev=call(cur);
+  cur=step(cur,w);cur.q=quiz&&!cur.over?{opts:options(cur,prev),pick:null}:null;draw()};
+$('wR').onclick=()=>go(0);$('wW').onclick=()=>go(1);
+$('quiz').onclick=e=>{const b=e.target.closest('button');if(!b||!cur.q||cur.q.pick!=null)return;
+  cur.q.pick=b.dataset.v;cur.tot++;if(b.dataset.v===call(cur))cur.ok++;draw()};
+$('undo').onclick=()=>{if(hist.length){cur=hist.pop();draw()}};
+$('reset').onclick=()=>{cur={...init(),ok:0,tot:0};hist=[];draw()};
+$('qm').onclick=()=>{quiz=!quiz;if(!quiz&&cur.q&&cur.q.pick==null)cur.q=null;draw()};
 
 const h=window.claude?.hot;
-h?.snapshot?.(()=>({cur,hist}));
-const boot=d=>{if(d?.cur&&d.cur.m!=='s'){cur=d.cur;hist=d.hist||[]}draw()};
+h?.snapshot?.(()=>({v:4,cur,hist,quiz}));
+const boot=d=>{if(d?.v===4&&d.cur){cur=d.cur;hist=d.hist||[];quiz=d.quiz!==false}draw()};
 h?.ready?h.ready(boot):boot(h?.data);
 }
 </script>
